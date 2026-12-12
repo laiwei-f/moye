@@ -1,0 +1,9 @@
+.browser-test-profile/
+.test-fixtures/
+artifacts/
+dist/
+node_modules/
+*.zip
+*.log
+.DS_Store
+Thumbs.db
