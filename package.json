@@ -1,0 +1,15 @@
+{
+  "name": "moye-local-manga-reader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "墨页 — 完全离线的本地漫画阅读器",
+  "scripts": {
+    "start": "node server.cjs",
+    "build": "node scripts/build.cjs",
+    "preview": "node server.cjs --dist",
+    "test": "node --test --test-isolation=none tests/*.test.cjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-design="neon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="墨页，本地离线漫画阅读器。支持漫画文件夹与 ZIP/CBZ，收藏、进度与沉浸阅读。">
+  <title>墨页 · 本地漫画阅读器</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg?v=neon-4">
+  <link rel="stylesheet" href="styles.css?v=neon-4">
+  <script src="archive.js" defer></script>
+  <script src="demo.js" defer></script>
+  <script src="storage.js" defer></script>
+  <script src="app.js?v=neon-4" defer></script>
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5c-2-1.5-5.3-2-9-1v14c3.7-1 7-.5 9 1 2-1.5 5.3-2 9-1v-14c-3.7-1-7-.5-9 1Zm0 0v14"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.7 4.7a5.6 5.6 0 0 0-8 0L12 5.4l-.7-.7a5.6 5.6 0 0 0-8 8L12 22l8.7-9.3a5.6 5.6 0 0 0 0-8Z" transform="translate(0 -1) scale(1 .96)"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm0 2h18"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3-1 3-3 1-2 3 2 2-1 3 2 3 3-1 3 2 3-2 3 1 2-3-1-3 2-2-2-3-3-1-1-3Z"/><circle cx="12" cy="11" r="3"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.1.6-1.7 1.2-1.7 2.7M12 17h.01"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C9 2 3 5 4 12c0 4 3 7 7 7 7 1 8-6 9-16ZM4 21l11-12"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 13.1A9 9 0 0 1 10.9 3.2a9 9 0 1 0 9.9 9.9Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c5 0 9 12 14 12h2m-4-4 4 4-4 4M3 18h2c2 0 4-3 6-6m2-3c2-2 3-3 6-3h2m-4-4 4 4-4 4"/></symbol>
+  </defs></svg>
+
+  <div id="library-app" class="app-shell">
+    <a class="skip-link" href="#main-content">跳转到书架内容</a>
+    <aside class="sidebar" id="sidebar">
+      <a href="#" class="brand" aria-label="墨页首页">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="#i-book"/></svg></span>
+        <span>墨页<small>MOYE READER<span class="brand-dot"></span></small></span>
+      </a>
+      <div class="sidebar-label">我的阅读空间 <span>LIBRARY</span></div>
+      <nav class="navigation" aria-label="书库导航">
+        <button class="nav-item active" data-nav="all" aria-current="page"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>我的书架</span><span id="nav-total" class="nav-count">0</span></button>
+        <button class="nav-item" data-nav="recent"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>最近阅读</span><span id="nav-recent" class="nav-count">0</span></button>
+        <button class="nav-item" data-nav="favorites"><svg aria-hidden="true"><use href="#i-heart"/></svg><span>我的收藏</span><span id="nav-favorites" class="nav-count">0</span></button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-label genre-heading">故事分类<span id="genre-count">0</span></div>
+      <nav id="genre-nav" class="genre-navigation" aria-label="漫画分类"></nav>
+      <button id="sidebar-import" class="add-library"><svg aria-hidden="true"><use href="#i-plus"/></svg>添加本地漫画</button>
+      <div class="sidebar-bottom">
+        <div class="local-note">
+          <span class="local-note-icon"><svg aria-hidden="true"><use href="#i-leaf"/></svg></span>
+          <strong>一方书架，一点留白。</strong>
+          <p>无需账号，无需网络。<br>把时间，留给喜欢的故事。</p>
+          <span class="local-note-pill">100% 本地阅读<svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+        </div>
+        <button class="nav-item" id="settings-button"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>阅读偏好</span></button>
+        <button class="nav-item" id="help-button"><svg aria-hidden="true"><use href="#i-help"/></svg><span>使用指南</span><span class="shortcut-hint">?</span></button>
+        <div class="sidebar-footer"><span class="status-dot"></span>本地模式<span>NEON EDITION</span></div>
+      </div>
+    </aside>
+    <button id="sidebar-scrim" class="sidebar-scrim" aria-label="关闭导航"></button>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb">
+          <button id="mobile-menu" class="icon-button mobile-only" aria-label="展开导航" aria-expanded="false" aria-controls="sidebar"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+          <span>我的空间</span><svg aria-hidden="true"><use href="#i-right"/></svg><strong id="breadcrumb-current">我的书架</strong>
+        </div>
+        <div class="topbar-right">
+          <label class="search-box"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="search-input" type="search" placeholder="找一本好故事…" autocomplete="off" aria-label="搜索书名、作者或分类"><kbd aria-hidden="true">/</kbd></label>
+          <span class="offline-badge"><span class="status-dot"></span>离线就绪</span>
+          <button id="theme-button" class="icon-button theme-button" aria-label="切换到 Neon 夜色" title="切换到 Neon 夜色"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content" tabindex="-1">
+        <section class="welcome-row" aria-labelledby="welcome-title">
+          <div class="welcome-copy">
+            <div class="eyebrow"><span class="eyebrow-spark"><svg aria-hidden="true"><use href="#i-spark"/></svg></span>A LITTLE ESCAPE, A NEW WORLD.</div>
+            <h1 id="welcome-title">好故事，<span class="headline-highlight">即刻翻开<svg viewBox="0 0 240 12" aria-hidden="true"><path d="M3 8Q112-2 237 6"/></svg></span><span class="headline-period">。</span></h1>
+            <p>把世界调成静音，进入你的漫画宇宙。</p>
+          </div>
+          <div class="welcome-actions">
+            <button class="button button-primary" id="import-button"><span class="button-plus"><svg aria-hidden="true"><use href="#i-plus"/></svg></span>导入漫画<svg class="import-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <span class="welcome-action-note">你的收藏，只属于你</span>
+          </div>
+        </section>
+
+        <div class="feature-grid">
+          <section id="continue-section" class="continue-section" aria-label="继续阅读">
+            <div class="hero-art" aria-hidden="true"><img src="neon-art.svg?v=4" alt="" fetchpriority="high"></div>
+            <div class="hero-copy">
+              <div class="hero-eyebrow"><span class="hero-status"><span class="status-dot"></span><span id="hero-eyebrow-text">故事，等待继续</span></span><span class="hero-demo-label">原创演示</span></div>
+              <h2 id="hero-title">为下一段故事，翻开一页。</h2>
+              <p id="hero-description">导入你喜欢的漫画，把喧嚣暂时留在故事之外。</p>
+              <div id="hero-progress" class="hero-progress"><div class="progress-track"><span id="hero-progress-fill"></span></div><span id="hero-page-label"></span></div>
+              <div class="hero-actions"><button id="continue-button" class="button button-cream">继续阅读<svg aria-hidden="true"><use href="#i-arrow"/></svg></button><span class="hero-tip">再看一页，也很好。</span></div>
+            </div>
+            <div class="hero-books" aria-hidden="true">
+              <img id="hero-cover-back" class="hero-cover-back" alt=""><img id="hero-cover-front" class="hero-cover-front" alt="">
+              <div class="hero-stamp"><svg><use href="#i-spark"/></svg><span>ONE MORE<br>PAGE.</span></div>
+            </div>
+          </section>
+          <section class="discovery-card" aria-labelledby="discovery-title">
+            <div class="discovery-topline"><span>给好奇心一点空间</span><span class="discovery-number">01—∞</span></div>
+            <div class="discovery-orbit" aria-hidden="true"><span class="orbit-ring"></span><span class="orbit-page page-one"></span><span class="orbit-page page-two"></span><svg class="orbit-spark"><use href="#i-spark"/></svg><i></i></div>
+            <div class="discovery-copy"><h2 id="discovery-title">下一本，<br>会是什么世界？</h2><p id="discovery-note">从书架中，遇见一个新故事。</p></div>
+            <button id="random-read" class="discovery-button"><span><svg aria-hidden="true"><use href="#i-shuffle"/></svg>随机翻开一本</span><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+          </section>
+        </div>
+
+        <section class="shelf-section" aria-labelledby="shelf-title">
+          <div class="shelf-header">
+            <div class="shelf-heading"><h2 id="shelf-title">我的书架</h2><span id="book-count" class="count-label">0 部作品</span></div>
+            <div class="shelf-controls">
+              <label class="sort-control"><span class="sr-only">排序方式</span><select id="sort-select"><option value="added">最近添加</option><option value="read">最近阅读</option><option value="title">书名 A–Z</option><option value="progress">阅读进度</option></select><svg aria-hidden="true"><use href="#i-down"/></svg></label>
+              <div class="view-switch" role="group" aria-label="书架显示方式"><button id="grid-view" class="active" aria-label="网格视图" aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg></button><button id="list-view" aria-label="列表视图" aria-pressed="false"><svg aria-hidden="true"><use href="#i-list"/></svg></button></div>
+            </div>
+          </div>
+          <div class="filter-row" role="group" aria-label="按阅读状态筛选">
+            <button class="filter-tab active" data-filter="all" aria-pressed="true">全部漫画</button><button class="filter-tab" data-filter="reading" aria-pressed="false">正在阅读</button><button class="filter-tab" data-filter="unread" aria-pressed="false">尚未开始</button><button class="filter-tab" data-filter="finished" aria-pressed="false">已读完</button>
+            <div class="filter-row-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>每一个故事，都安心留在本机</div>
+          </div>
+          <div id="book-grid" class="book-grid" aria-live="polite"></div>
+          <div id="empty-state" class="empty-state" hidden><div class="empty-icon"><svg aria-hidden="true"><use href="#i-book"/></svg></div><h3 id="empty-title">故事，从这里开始</h3><p id="empty-description">将漫画文件夹或 ZIP / CBZ 拖到这里，建立你的私人书架。</p><button id="empty-import" class="button button-primary"><svg aria-hidden="true"><use href="#i-plus"/></svg>导入第一本漫画</button><button id="reset-filters" class="text-button" hidden>清除筛选条件</button></div>
+        </section>
+        <button id="dropzone-button" class="shelf-dropzone"><span class="dropzone-symbol"><svg aria-hidden="true"><use href="#i-folder"/></svg></span><span><strong>你的下一个世界，从这里开始。</strong><small>拖入漫画文件夹、ZIP / CBZ 或图片，也可以点击选择</small></span><span class="dropzone-formats">JPG · PNG · WEBP · CBZ<span><svg aria-hidden="true"><use href="#i-plus"/></svg></span></span></button>
+        <footer class="main-footer"><span><span class="footer-spark" aria-hidden="true">✳</span>慢慢读，故事不赶时间。</span><span>LESS NOISE. MORE STORIES.<span class="footer-dot">/</span>墨页</span></footer>
+      </main>
+    </div>
+  </div>
+
+  <section id="reader" class="reader" hidden aria-label="漫画阅读器">
+    <header class="reader-topbar"><div class="reader-title-group"><button id="reader-back" class="icon-button" aria-label="返回书架" title="返回书架 · Esc"><svg aria-hidden="true"><use href="#i-left"/></svg></button><span class="reader-topbar-divider"></span><div><h1 id="reader-title"></h1><span id="reader-subtitle"></span></div></div><div class="reader-topbar-actions"><button id="toggle-thumbnails" class="icon-button" title="缩略图 · T" aria-label="展开缩略图" aria-pressed="false"><svg aria-hidden="true"><use href="#i-list"/></svg></button><button id="reader-favorite" class="icon-button" title="收藏漫画" aria-label="收藏漫画"><svg aria-hidden="true"><use href="#i-heart"/></svg></button><button id="reader-fullscreen" class="icon-button" title="全屏 · F" aria-label="全屏阅读"><svg aria-hidden="true"><use href="#i-expand"/></svg></button><button id="reader-help" class="icon-button" title="快捷键 · ?" aria-label="阅读快捷键"><svg aria-hidden="true"><use href="#i-help"/></svg></button></div></header>
+    <div class="reader-body"><aside id="thumbnail-panel" class="thumbnail-panel" hidden><div class="thumbnail-heading">页面导航<span id="thumbnail-count"></span></div><div id="thumbnail-list"></div></aside><div id="reader-viewport" class="reader-viewport" tabindex="0"><div id="reader-pages" class="reader-pages"></div><button id="page-prev" class="page-edge prev" aria-label="上一页"><svg aria-hidden="true"><use href="#i-left"/></svg></button><button id="page-next" class="page-edge next" aria-label="下一页"><svg aria-hidden="true"><use href="#i-right"/></svg></button><div id="reader-loading" class="reader-loading" hidden><span class="spinner"></span><p>正在翻开故事…</p></div></div></div>
+    <footer class="reader-toolbar"><div class="reader-mode-controls"><label><span class="sr-only">阅读模式</span><select id="reader-mode"><option value="single">单页阅读</option><option value="double">双页阅读</option><option value="scroll">连续阅读</option></select></label><label class="direction-control"><span class="sr-only">翻页方向</span><select id="reader-direction"><option value="ltr">从左向右</option><option value="rtl">从右向左</option></select></label></div><div class="reader-page-controls"><button id="toolbar-prev" class="icon-button" aria-label="上一页"><svg aria-hidden="true"><use href="#i-left"/></svg></button><label class="page-number"><input id="page-number" type="number" min="1" value="1" aria-label="跳转页码"><span>/</span><span id="page-total">0</span></label><button id="toolbar-next" class="icon-button" aria-label="下一页"><svg aria-hidden="true"><use href="#i-right"/></svg></button><input type="range" id="page-slider" min="1" max="1" value="1" aria-label="阅读进度"></div><div class="reader-zoom-controls"><button id="zoom-out" class="icon-button" aria-label="缩小"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><button id="zoom-reset" class="zoom-value" title="恢复适应页面">适应</button><button id="zoom-in" class="icon-button" aria-label="放大"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div></footer>
+    <div id="reader-hint" class="reader-hint">使用 ← → 翻页，按 Esc 返回书架</div>
+  </section>
+
+  <dialog id="import-dialog" class="modal import-modal" aria-labelledby="import-title"><div class="modal-header"><span class="modal-kicker">A NEW STORY BEGINS</span><button class="icon-button" data-close-dialog aria-label="关闭导入窗口"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="modal-body"><div class="modal-symbol"><svg aria-hidden="true"><use href="#i-book"/></svg></div><h2 id="import-title">把喜欢的故事，带进来。</h2><p class="modal-description">选择本地漫画，或直接拖放到窗口中。<br>图片按文件名自然排序，阅读进度会自动保存。</p><div class="import-options"><button id="choose-folder" class="import-option"><svg aria-hidden="true"><use href="#i-folder"/></svg><strong>导入文件夹</strong><small>按子文件夹分为多本漫画</small><span>选择文件夹<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button><button id="choose-files" class="import-option"><svg aria-hidden="true"><use href="#i-file"/></svg><strong>导入漫画文件</strong><small>ZIP / CBZ 或多张图片</small><span>选择文件<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button></div><div class="privacy-line"><svg aria-hidden="true"><use href="#i-shield"/></svg>本地存储 · 不上传文件 · 无需注册</div><p class="format-note">支持 JPG、PNG、WebP、GIF、AVIF、BMP、ZIP、CBZ<br>暂不支持 RAR / CBR、PDF；请先解压或转换为图片。</p></div></dialog>
+
+  <dialog id="settings-dialog" class="modal settings-modal" aria-labelledby="settings-title"><div class="modal-header"><span class="modal-kicker">MAKE YOURSELF COMFORTABLE</span><button class="icon-button" data-close-dialog aria-label="关闭偏好设置"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="modal-body"><h2 id="settings-title">舒服一点，慢慢看。</h2><p class="modal-description">按照你的习惯，调整阅读体验。</p><div class="settings-row"><div><strong>界面主题</strong><small>选一个适合此刻的光线</small></div><select id="settings-theme" aria-label="界面主题"><option value="light">Neon 晴空</option><option value="dark">Neon 夜色</option></select></div><div class="settings-row"><div><strong>默认阅读方式</strong><small>打开下一本漫画时使用</small></div><select id="settings-mode" aria-label="默认阅读方式"><option value="single">单页阅读</option><option value="double">双页阅读</option><option value="scroll">连续阅读</option></select></div><div class="settings-row"><div><strong>默认翻页方向</strong><small>日漫可选择从右向左</small></div><select id="settings-direction" aria-label="默认翻页方向"><option value="ltr">从左向右</option><option value="rtl">从右向左</option></select></div><div class="settings-row"><div><strong>阅读背景</strong><small>选择漫画页面周围的底色</small></div><select id="settings-background" aria-label="阅读背景"><option value="ink">墨黑</option><option value="gray">柔灰</option><option value="paper">米白</option></select></div><div class="storage-card"><svg aria-hidden="true"><use href="#i-shield"/></svg><div><strong>你的私人书库</strong><p id="storage-description">漫画和进度保存在此浏览器的本地数据库中。</p><small>请保留原始文件；清除浏览器数据会移除书库。</small></div></div><button id="restore-demo" class="button button-secondary">添加原创演示漫画</button></div></dialog>
+
+  <dialog id="help-dialog" class="modal help-modal" aria-labelledby="help-title"><div class="modal-header"><span class="modal-kicker">A SMALL GUIDE</span><button class="icon-button" data-close-dialog aria-label="关闭使用指南"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="modal-body"><h2 id="help-title">每一页，都随心。</h2><p class="modal-description">漫画与阅读记录仅在本机保存，可以完全离线使用。</p><div class="help-section"><h3>从本地开始</h3><p>点击「导入漫画」选择图片文件夹、ZIP / CBZ，或直接拖入窗口。子文件夹会各自成为一本漫画；重名文件按完整路径自然排序。也可以先打开书架上的原创演示漫画。</p></div><div class="help-section"><h3>阅读快捷键</h3><div class="keyboard-grid"><span>翻页</span><span><kbd>←</kbd> <kbd>→</kbd> / <kbd>Space</kbd></span><span>首 / 末页</span><span><kbd>Home</kbd> <kbd>End</kbd></span><span>放大 / 缩小 / 适应</span><span><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></span><span>缩略图 / 全屏</span><span><kbd>T</kbd> <kbd>F</kbd></span><span>返回书架</span><span><kbd>Esc</kbd></span><span>搜索 / 帮助</span><span><kbd>/</kbd> <kbd>?</kbd></span></div></div><div class="help-section"><h3>关于本地存储</h3><p>导入会将漫画副本存入当前浏览器。相同文件再次导入会跳过。请固定使用同一浏览器和同一打开地址，并保留原始漫画。清除站点数据、无痕模式结束或浏览器自动回收空间可能删除书库。</p></div><div class="about-line"><span class="brand-mark small"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span>墨页 <small>MOYE READER · NEON</small></span><span>慢慢读，故事不赶时间。</span></div></div></dialog>
+
+  <dialog id="book-dialog" class="modal book-modal" aria-labelledby="detail-heading"><div class="modal-header"><span class="modal-kicker">YOUR STORY, YOUR WAY</span><button class="icon-button" data-close-dialog aria-label="关闭漫画详情"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><form id="book-form" class="modal-body"><h2 id="detail-heading">漫画详情</h2><div class="book-detail-preview"><img id="detail-cover" alt="漫画封面"><div><p id="detail-info"></p><p id="detail-description"></p><span id="detail-demo-note"></span></div></div><label class="form-label">漫画名称<input id="detail-title" required maxlength="100"></label><div class="form-grid"><label class="form-label">作者<input id="detail-author" maxlength="60" placeholder="未知作者"></label><label class="form-label">分类<select id="detail-genre"><option>未分类</option><option>奇幻</option><option>日常</option><option>科幻</option><option>治愈</option><option>其他</option></select></label></div><div class="detail-actions"><button id="detail-reset" type="button" class="text-button">标记为未读</button><button id="detail-delete" type="button" class="text-button danger"><svg aria-hidden="true"><use href="#i-trash"/></svg>从书架移除</button></div><button type="submit" class="button button-primary full-width">保存更改</button></form></dialog>
+
+  <dialog id="confirm-dialog" class="modal confirm-modal" aria-labelledby="confirm-title"><div class="modal-body"><h2 id="confirm-title">移除漫画？</h2><p id="confirm-description" class="modal-description"></p><div class="confirm-actions"><button id="confirm-cancel" class="button button-secondary">取消</button><button id="confirm-ok" class="button button-danger">移除</button></div></div></dialog>
+  <dialog id="progress-dialog" class="modal progress-modal" aria-labelledby="import-status"><div class="modal-body"><span class="spinner"></span><h2 id="import-status">正在整理故事…</h2><p id="import-detail" class="modal-description">准备导入</p><progress id="import-progress" max="100" value="0"></progress><button id="cancel-import" class="text-button">取消导入</button></div></dialog>
+  <div id="drop-overlay" class="drop-overlay" hidden><div><svg aria-hidden="true"><use href="#i-upload"/></svg><h2>松开，让故事住进来。</h2><p>漫画文件夹 · ZIP / CBZ · 图片</p></div></div>
+  <div id="toast-container" class="toast-container" aria-live="polite" role="status"></div>
+  <input type="file" id="folder-input" webkitdirectory multiple hidden>
+  <input type="file" id="file-input" accept=".zip,.cbz,.jpg,.jpeg,.png,.webp,.gif,.avif,.bmp" multiple hidden>
+  <noscript><div class="noscript">请在浏览器中启用 JavaScript 后使用墨页。所有漫画仅在本机处理。</div></noscript>
+</body>
+</html>
