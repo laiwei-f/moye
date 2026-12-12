@@ -18,6 +18,11 @@ jobs:
     name: Test and build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      pages_ready: ${{ steps.pages.outputs.ready }}
     steps:
       - name: Check out source
         uses: actions/checkout@v6
@@ -48,15 +53,24 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Upload GitHub Pages artifact
+      - name: Check GitHub Pages settings
+        id: pages
         if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const { checkPages } = require('./scripts/check-pages.cjs');
+            await checkPages({ github, context, core });
+
+      - name: Upload GitHub Pages artifact
+        if: steps.pages.outputs.ready == 'true'
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist/
 
   deploy:
     name: Deploy to GitHub Pages
-    if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && needs.build.outputs.pages_ready == 'true'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
